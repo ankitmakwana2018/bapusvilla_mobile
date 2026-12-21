@@ -1,0 +1,13 @@
+{
+  "background_color": "#8e7b66",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Bapusvilla",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Bapusvilla",
+  "start_url": "/",
+  "theme_color": "#88a66f",
+  "id": "bapusvillamobile",
+  "description": "Welcome to BapusVilla – Your Gateway to Premium Getaways &amp; Memorable Stays Whether you are planning a serene weekend escape, a family reunion, or a luxurious holiday with friends, BapusVilla connects you with handpicked villas, premium homestays, and boutique hotels across top destinations in India.Enjoy transparent pricing, real-time availability,customized meal plans, and hassle-free instant booking all in one app."
+}
