@@ -1,0 +1,475 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type Database = {
+  public: {
+    Tables: {
+      amenities: {
+        Row: {
+          category: string | null;
+          icon: string | null;
+          id: string;
+          name: string;
+        };
+        Insert: {
+          category?: string | null;
+          icon?: string | null;
+          id?: string;
+          name: string;
+        };
+        Update: {
+          category?: string | null;
+          icon?: string | null;
+          id?: string;
+          name?: string;
+        };
+        Relationships: [];
+      };
+      bookings: {
+        Row: {
+          check_in: string;
+          check_out: string;
+          created_at: string;
+          extra_bed_total: number;
+          guest_allocation: number[] | null;
+          guest_email: string;
+          guest_name: string;
+          guest_phone: string | null;
+          guests_count: number;
+          id: string;
+          meal_details: NonNullable<Json>;
+          meal_total: number;
+          payment_status: string;
+          property_id: string;
+          room_count: number;
+          room_type_id: string;
+          selected_meals: string[];
+          special_requests: string | null;
+          status: string;
+          total_amount: number;
+          updated_at: string;
+          user_id: string | null;
+        };
+        Insert: {
+          check_in: string;
+          check_out: string;
+          created_at?: string;
+          extra_bed_total?: number;
+          guest_allocation?: number[] | null;
+          guest_email: string;
+          guest_name: string;
+          guest_phone?: string | null;
+          guests_count?: number;
+          id?: string;
+          meal_details?: NonNullable<Json>;
+          meal_total?: number;
+          payment_status?: string;
+          property_id: string;
+          room_count?: number;
+          room_type_id: string;
+          selected_meals?: string[];
+          special_requests?: string | null;
+          status?: string;
+          total_amount: number;
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          check_in?: string;
+          check_out?: string;
+          created_at?: string;
+          extra_bed_total?: number;
+          guest_allocation?: number[] | null;
+          guest_email?: string;
+          guest_name?: string;
+          guest_phone?: string | null;
+          guests_count?: number;
+          id?: string;
+          meal_details?: NonNullable<Json>;
+          meal_total?: number;
+          payment_status?: string;
+          property_id?: string;
+          room_count?: number;
+          room_type_id?: string;
+          selected_meals?: string[];
+          special_requests?: string | null;
+          status?: string;
+          total_amount?: number;
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'bookings_property_id_fkey';
+            columns: ['property_id'];
+            isOneToOne: false;
+            referencedRelation: 'properties';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'bookings_room_type_id_fkey';
+            columns: ['room_type_id'];
+            isOneToOne: false;
+            referencedRelation: 'room_types';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      profiles: {
+        Row: {
+          avatar_url: string | null;
+          created_at: string;
+          email: string;
+          full_name: string | null;
+          id: string;
+          is_active: boolean;
+          phone: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          avatar_url?: string | null;
+          created_at?: string;
+          email: string;
+          full_name?: string | null;
+          id: string;
+          is_active?: boolean;
+          phone?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          avatar_url?: string | null;
+          created_at?: string;
+          email?: string;
+          full_name?: string | null;
+          id?: string;
+          is_active?: boolean;
+          phone?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      properties: {
+        Row: {
+          address: string;
+          city: string;
+          contact_email: string | null;
+          contact_phone: string | null;
+          country: string;
+          cover_image: string | null;
+          created_at: string;
+          description: string | null;
+          google_map_link: string | null;
+          id: string;
+          is_featured: boolean | null;
+          is_published: boolean | null;
+          latitude: number | null;
+          longitude: number | null;
+          name: string;
+          owner_id: string;
+          property_type: string;
+          rating: number | null;
+          review_count: number | null;
+          state: string | null;
+          status: string | null;
+          updated_at: string;
+          zip_code: string | null;
+        };
+        Insert: {
+          address: string;
+          city: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          country: string;
+          cover_image?: string | null;
+          created_at?: string;
+          description?: string | null;
+          google_map_link?: string | null;
+          id?: string;
+          is_featured?: boolean | null;
+          is_published?: boolean | null;
+          latitude?: number | null;
+          longitude?: number | null;
+          name: string;
+          owner_id: string;
+          property_type?: string;
+          rating?: number | null;
+          review_count?: number | null;
+          state?: string | null;
+          status?: string | null;
+          updated_at?: string;
+          zip_code?: string | null;
+        };
+        Update: {
+          address?: string;
+          city?: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          country?: string;
+          cover_image?: string | null;
+          created_at?: string;
+          description?: string | null;
+          google_map_link?: string | null;
+          id?: string;
+          is_featured?: boolean | null;
+          is_published?: boolean | null;
+          latitude?: number | null;
+          longitude?: number | null;
+          name?: string;
+          owner_id?: string;
+          property_type?: string;
+          rating?: number | null;
+          review_count?: number | null;
+          state?: string | null;
+          status?: string | null;
+          updated_at?: string;
+          zip_code?: string | null;
+        };
+        Relationships: [];
+      };
+      property_amenities: {
+        Row: {
+          amenity_id: string;
+          id: string;
+          property_id: string;
+        };
+        Insert: {
+          amenity_id: string;
+          id?: string;
+          property_id: string;
+        };
+        Update: {
+          amenity_id?: string;
+          id?: string;
+          property_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'property_amenities_amenity_id_fkey';
+            columns: ['amenity_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenities';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'property_amenities_property_id_fkey';
+            columns: ['property_id'];
+            isOneToOne: false;
+            referencedRelation: 'properties';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      property_images: {
+        Row: {
+          caption: string | null;
+          created_at: string;
+          display_order: number | null;
+          id: string;
+          image_url: string;
+          is_primary: boolean | null;
+          property_id: string;
+        };
+        Insert: {
+          caption?: string | null;
+          created_at?: string;
+          display_order?: number | null;
+          id?: string;
+          image_url: string;
+          is_primary?: boolean | null;
+          property_id: string;
+        };
+        Update: {
+          caption?: string | null;
+          created_at?: string;
+          display_order?: number | null;
+          id?: string;
+          image_url?: string;
+          is_primary?: boolean | null;
+          property_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'property_images_property_id_fkey';
+            columns: ['property_id'];
+            isOneToOne: false;
+            referencedRelation: 'properties';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      room_pricing: {
+        Row: {
+          created_at: string;
+          end_date: string;
+          id: string;
+          label: string | null;
+          price: number;
+          room_type_id: string;
+          start_date: string;
+        };
+        Insert: {
+          created_at?: string;
+          end_date: string;
+          id?: string;
+          label?: string | null;
+          price: number;
+          room_type_id: string;
+          start_date: string;
+        };
+        Update: {
+          created_at?: string;
+          end_date?: string;
+          id?: string;
+          label?: string | null;
+          price?: number;
+          room_type_id?: string;
+          start_date?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'room_pricing_room_type_id_fkey';
+            columns: ['room_type_id'];
+            isOneToOne: false;
+            referencedRelation: 'room_types';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      room_types: {
+        Row: {
+          base_price: number;
+          bed_type: string | null;
+          created_at: string;
+          description: string | null;
+          extra_bed_price: number;
+          id: string;
+          image_url: string | null;
+          max_occupancy: number;
+          meal_options: NonNullable<Json>;
+          name: string;
+          property_id: string;
+          room_size: string | null;
+          total_rooms: number;
+          updated_at: string;
+        };
+        Insert: {
+          base_price: number;
+          bed_type?: string | null;
+          created_at?: string;
+          description?: string | null;
+          extra_bed_price?: number;
+          id?: string;
+          image_url?: string | null;
+          max_occupancy?: number;
+          meal_options?: NonNullable<Json>;
+          name: string;
+          property_id: string;
+          room_size?: string | null;
+          total_rooms?: number;
+          updated_at?: string;
+        };
+        Update: {
+          base_price?: number;
+          bed_type?: string | null;
+          created_at?: string;
+          description?: string | null;
+          extra_bed_price?: number;
+          id?: string;
+          image_url?: string | null;
+          max_occupancy?: number;
+          meal_options?: NonNullable<Json>;
+          name?: string;
+          property_id?: string;
+          room_size?: string | null;
+          total_rooms?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'room_types_property_id_fkey';
+            columns: ['property_id'];
+            isOneToOne: false;
+            referencedRelation: 'properties';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      user_roles: {
+        Row: {
+          created_at: string;
+          id: string;
+          role: Database['public']['Enums']['app_role'];
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          role: Database['public']['Enums']['app_role'];
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          role?: Database['public']['Enums']['app_role'];
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      admin_assign_role: {
+        Args: {
+          target_role: Database['public']['Enums']['app_role'];
+          target_user_id: string;
+        };
+        Returns: undefined;
+      };
+      admin_set_user_role: {
+        Args: {
+          _role: Database['public']['Enums']['app_role'];
+          _target_user_id: string;
+        };
+        Returns: undefined;
+      };
+      cancel_my_booking: { Args: { _booking_id: string }; Returns: undefined };
+      edit_and_resume_my_booking: {
+        Args: {
+          _booking_id: string;
+          _check_in: string;
+          _check_out: string;
+          _guest_email: string;
+          _guest_name: string;
+          _guest_phone: string;
+          _guests_count: number;
+          _room_count: number;
+          _room_type_id: string;
+          _selected_meals: string[];
+          _special_requests: string;
+        };
+        Returns: undefined;
+      };
+      has_role: {
+        Args: {
+          _role: Database['public']['Enums']['app_role'];
+          _user_id: string;
+        };
+        Returns: boolean;
+      };
+      resume_my_booking: { Args: { _booking_id: string }; Returns: undefined };
+    };
+    Enums: {
+      app_role: 'admin' | 'property_owner' | 'guest';
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
